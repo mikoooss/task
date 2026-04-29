@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task</title>
+</head>
+<body>
+    <div class="container">
+        <div class="icon-text-first">
+            <img src="images/icons8-box-50.png" class="icon-box">
+            <h3>Task box</h3>
+        </div>
+        <div class="tasks">
+        </div>
+        <div class="icon-text-second">
+            <img src="images/icons8-plus-50 (1).png" class="icon-plus">
+            <input type="text" placeholder="New task">
+        </div>
+    </div>
+</body>
+<style>
+    body {
+        margin: 0;
+        min-height: 95vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: sans-serif;
+    }
+    input {
+        outline: none;
+        border: none;
+        background-color: transparent;
+        font-size: 18px;
+    }
+    .hidden {
+        display: none;
+    }
+    .completed {
+        text-decoration: line-through;
+    }
+    .task {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        height: 100%;
+        background-color: white;
+        box-shadow: 0 0 10px -5px black;
+        padding: 10px;
+        border-radius: 10px;
+        width: 20%;
+    }
+    .tick {
+        width: 14px;
+    }
+    .check {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 5px;
+        border-radius: 5px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        width: 10px;
+        height: 10px;
+        cursor: pointer;
+    }
+    .tasks {
+        display: flex;
+        flex-direction: column;
+    }
+    .icon-box, .icon-plus {
+        width: 25px;
+    }
+    .icon-text-first {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .icon-text-second {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+</style>
+<script>
+    const tasks = document.querySelector('.tasks')
+    const iconPlus = document.querySelector('.icon-plus')
+    const input = document.querySelector('input')
+    const task = document.querySelector('.task')
+    const check = document.querySelector('.check')
+    const tick = document.querySelector('.tick')
+    const txt = document.querySelector('.txt')
+
+    input.addEventListener('keyup', function(e) {
+        if (e.key === 'Enter') {
+            const div = document.createElement('div');
+            div.innerHTML = `<div class="task">
+                <div class="check">
+                    <img src="images/icons8-check-50.png" class="tick hidden">
+                </div>
+                <p class="txt">${input.value}</p>
+            </div>`;
+            tasks.appendChild(div)
+            input.value = ''
+            const check = div.querySelector('.check')
+            const tick = div.querySelector('.tick')
+            const txt = div.querySelector('.txt')
+            check.addEventListener('click', function() {
+                tick.classList.toggle('hidden');
+                if (!tick.classList.contains('hidden')) {
+                    txt.style.textDecoration = 'line-through';
+                } else {
+                    txt.style.textDecoration = 'none'
+                }
+            })
+        }
+    })
+</script>
+</html>
